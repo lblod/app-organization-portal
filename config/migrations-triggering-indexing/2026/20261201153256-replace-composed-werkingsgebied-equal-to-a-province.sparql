@@ -1,0 +1,73 @@
+PREFIX besluit: <http://data.vlaanderen.be/ns/besluit#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX ext: <http://mu.semte.ch/vocabularies/ext/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+# An organization whose werkingsgebied is a composed werkingsgebied that consists of exactly the
+# active municipalities of one province (no ext:inactive) gets that province as its werkingsgebied.
+# scope-of-operation-service up to v0.2.0 answered such a selection with a composed werkingsgebied;
+# from v0.3.0 on it answers with the province. The composed werkingsgebieden themselves are kept.
+
+DELETE {
+  GRAPH ?g {
+    ?organization ?scopePredicate ?composed .
+  }
+}
+INSERT {
+  GRAPH ?g {
+    ?organization ?scopePredicate ?province .
+  }
+}
+WHERE {
+  VALUES ?g {
+    <http://mu.semte.ch/graphs/administrative-unit>
+    <http://mu.semte.ch/graphs/worship-service>
+  }
+  VALUES ?scopePredicate {
+    besluit:werkingsgebied # administrative units
+    dct:spatial            # registered organizations
+  }
+  GRAPH ?g {
+    ?organization ?scopePredicate ?composed .
+  }
+  {
+    SELECT ?composed (COUNT(DISTINCT ?member) AS ?members)
+    WHERE {
+      GRAPH <http://mu.semte.ch/graphs/public> {
+        ?composed ext:werkingsgebiedNiveau ?composedLevel .
+        FILTER (STR(?composedLevel) = "Samengesteld werkingsgebied")
+        ?member geo:sfWithin ?composed .
+      }
+    }
+    GROUP BY ?composed
+  }
+  {
+    SELECT ?province (COUNT(DISTINCT ?member) AS ?activeMembers)
+    WHERE {
+      GRAPH <http://mu.semte.ch/graphs/public> {
+        ?province ext:werkingsgebiedNiveau ?provinceLevel .
+        FILTER (STR(?provinceLevel) = "Provincie")
+        ?member geo:sfWithin ?province .
+        FILTER NOT EXISTS { ?member ext:inactive ?inactive . }
+      }
+    }
+    GROUP BY ?province
+  }
+  {
+    SELECT ?composed ?province (COUNT(DISTINCT ?member) AS ?shared)
+    WHERE {
+      GRAPH <http://mu.semte.ch/graphs/public> {
+        ?composed ext:werkingsgebiedNiveau ?composedLevel .
+        FILTER (STR(?composedLevel) = "Samengesteld werkingsgebied")
+        ?province ext:werkingsgebiedNiveau ?provinceLevel .
+        FILTER (STR(?provinceLevel) = "Provincie")
+        ?member geo:sfWithin ?composed , ?province .
+        FILTER NOT EXISTS { ?member ext:inactive ?inactive . }
+      }
+    }
+    GROUP BY ?composed ?province
+  }
+  # every member of the composed werkingsgebied is an active municipality of the province, and the
+  # province has no other active municipalities
+  FILTER (?shared = ?members && ?shared = ?activeMembers)
+}
