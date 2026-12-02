@@ -318,7 +318,7 @@ services:
     restart: always
     logging: *default-logging
   scope-of-operation:
-    image: lblod/scope-of-operation-service:0.2.0
+    image: lblod/scope-of-operation-service:0.3.0
     links:
       - db:database
     labels:

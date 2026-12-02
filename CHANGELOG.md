@@ -9,15 +9,18 @@
 - Delete the generic "Heeft een relatie met" relations of non-worship organizations that do not impact a hierarchy link, with their periods [OP-3953]
 - Rename Regio Oostende to Regio Middenkust [OP-3977]
 - Index the legal form (Juridische vorm), content themes (Inhoudelijk thema) and additional qualifications (Bijkomende kwalificatie) of organizations in mu-search, in preparation for new filters on the organizations search page in the frontend [OP-3963]
+- Bump scope-of-operation-service to 0.3.0: the werkingsgebied of a province no longer lists merged municipalities [OP-3976]
+- Replace a composed werkingsgebied that consists of exactly the municipalities of a province by that province [OP-3976]
 
 ### Deploy notes
 ```
 
 
 # PRD, before the migration: dump what the migration deletes with the dump queries on OP-3953, to files outside the stack; compare the counts with the dry run on the ticket
+# PRD, before the migration: compare the OP-3976 dry-run count with the one on the ticket
 drc restart migrations migrations-triggering-indexing     # wait for "All migrations executed"
 drc restart resource cache report-generation              # the migration does not invalidate the cache
-drc up -d frontend lokale-verkenner-organizations-consumer lokale-verkenner-organizations-shared-consumer lokale-verkenner-locations-consumer
+drc up -d frontend scope-of-operation lokale-verkenner-organizations-consumer lokale-verkenner-organizations-shared-consumer lokale-verkenner-locations-consumer
 # reindex mu-search (required for the new legal form / content theme / additional qualification filters):
 /bin/bash scripts/reset-elastic.sh
 ```
