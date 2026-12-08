@@ -3,6 +3,7 @@
 - Add three delta consumers of Lokale Verkenner's organization data, on `lblod/delta-consumer:0.4.1`: organizations to `administrative-unit`, municipality and province identities to `shared`, composed werkingsgebieden to `public`; worship data stays out [RVS-29]
 - Added report assisstant [RVS-58]
 - Update frontend
+ - [v1.55.0](https://github.com/lblod/frontend-organization-portal/blob/v1.55.0/CHANGELOG.md#1550-2026-12-08) [OP-3971]
  - [v1.54.0](https://github.com/lblod/frontend-organization-portal/blob/v1.54.0/CHANGELOG.md#1540-2026-12-02) [OP-3986]
  - [v1.53.0](https://github.com/lblod/frontend-organization-portal/blob/118f2ac331a33bd76a3cf52f5852fb401df8a2f7/CHANGELOG.md#1530-2026-11-23) [OP-3963] [OP-3951]
  - [v1.52.0](https://github.com/lblod/frontend-organization-portal/blob/v1.52.0/CHANGELOG.md#1520-2026-11-18) [OP-3959] [RVS-30] [OP-3962]
