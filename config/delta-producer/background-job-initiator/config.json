@@ -28,5 +28,15 @@
     "cronPatternDumpJob": "17 */4 * * *",
     "cronPatternHealingJob": "0 0 3 * * *",
     "startInitialSync": true
+  },
+  {
+    "name": "codelists",
+    "jobsGraph": "http://mu.semte.ch/graphs/jobs",
+    "dumpFileCreationJobOperation": "http://redpencil.data.gift/id/jobs/concept/JobOperation/deltas/deltaDumpFileCreation/codelists",
+    "initialPublicationGraphSyncJobOperation": "http://redpencil.data.gift/id/jobs/concept/JobOperation/deltas/initialPublicationGraphSyncing/codelists",
+    "healingJobOperation": "http://redpencil.data.gift/id/jobs/concept/JobOperation/deltas/healingOperation/codelists",
+    "cronPatternDumpJob": "23 */4 * * *",
+    "cronPatternHealingJob": "0 30 3 * * *",
+    "startInitialSync": true
   }
 ]

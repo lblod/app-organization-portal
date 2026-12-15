@@ -516,6 +516,14 @@ defmodule Dispatcher do
   end
 
   #################################################################
+  #  DELTA: codelists
+  #################################################################
+
+  get "/sync/codelists/files/*path" do
+    Proxy.forward(conn, path, "http://delta-producer-publication-graph-maintainer/codelists/files/")
+  end
+
+  #################################################################
   #  Exports
   #################################################################
 
