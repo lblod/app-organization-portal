@@ -12,6 +12,7 @@
 - Index the legal form (Juridische vorm), content themes (Inhoudelijk thema) and additional qualifications (Bijkomende kwalificatie) of organizations in mu-search, in preparation for new filters on the organizations search page in the frontend [OP-3963]
 - Bump scope-of-operation-service to 0.3.0: the werkingsgebied of a province no longer lists merged municipalities [OP-3976]
 - Replace a composed werkingsgebied that consists of exactly the municipalities of a province by that province [OP-3976]
+- Add a `codelists` delta producer for Lokale Verkenner: the code lists and the base werkingsgebieden; composed werkingsgebieden and the links to them stay out [OP-3979]
 
 ### Deploy notes
 ```
@@ -22,6 +23,8 @@
 drc restart migrations migrations-triggering-indexing     # wait for "All migrations executed"
 drc restart resource cache report-generation              # the migration does not invalidate the cache
 drc up -d frontend scope-of-operation lokale-verkenner-organizations-consumer lokale-verkenner-organizations-shared-consumer lokale-verkenner-locations-consumer
+drc restart dispatcher jobs-controller delta-producer-dump-file-publisher delta-producer-publication-graph-maintainer   # wait until the maintainer is up
+drc restart delta-producer-background-jobs-initiator      # starts the initial sync of the codelists producer
 # reindex mu-search (required for the new legal form / content theme / additional qualification filters):
 /bin/bash scripts/reset-elastic.sh
 ```

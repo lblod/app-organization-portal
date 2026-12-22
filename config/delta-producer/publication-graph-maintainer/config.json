@@ -66,5 +66,27 @@
     "errorGraph": "http://mu.semte.ch/graphs/jobs",
     "loginPath": "/worship-posts/login",
     "logOutgoingDelta": true
+  },
+  "codelists": {
+    "deltaInterval": 10000,
+    "errorCreatorUri": "http://lblod.data.gift/services/delta-producer-publication-graph-maintainer-codelists",
+    "exportConfigPath": "/config/codelists/export.json",
+    "filesPath": "/codelists/files",
+    "healingJobOperation": "http://redpencil.data.gift/id/jobs/concept/JobOperation/deltas/healingOperation/codelists",
+    "initialPublicationGraphSyncJobOperation": "http://redpencil.data.gift/id/jobs/concept/JobOperation/deltas/initialPublicationGraphSyncing/codelists",
+    "jobsGraph": "http://mu.semte.ch/graphs/jobs",
+    "publicationGraph": "http://redpencil.data.gift/id/deltas/producer/codelists",
+    "publisherUri": "http://data.lblod.info/services/delta-production-json-diff-file-manager/codelists",
+    "queuePollInterval": 3000,
+    "relativeFilePath": "/deltas/codelists",
+    "serveDeltaFiles": true,
+    "skipMuAuthInitialSync": true,
+    "skipMuAuthHealing": true,
+    "useFileDiff": true,
+    "healingInitialBatchSizeInsert": 1000,
+    "useVirtuosoForExpensiveSelects": true,
+    "errorGraph": "http://mu.semte.ch/graphs/jobs",
+    "loginPath": "/codelists/login",
+    "logOutgoingDelta": true
   }
 }
