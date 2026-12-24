@@ -1,4 +1,13 @@
 # Changelog
+## v1.44.1 (2026-12-24)
+- HOTFIX: Fix Oost-Vlaanderen incorrectly registered as 0% mede-financier for Orthodoxe Parochie Heilige Apostelen [DL-7770]
+
+### Deploy notes
+```
+drc restart migrations # wait for "All migrations executed"
+```
+After the change has propagated to app-worship-decisions-database, heal the affected submissions there separately; this migration does not remove their existing organisation-graph copies.
+
 ## v1.44.0 (2026-11-12)
 - Update frontend
   - [v1.51.0](https://github.com/lblod/frontend-organization-portal/blob/v1.51.0/CHANGELOG.md#v1510-2026-11-09) [OP-3950] [OP-3940] [OP-3973] [OP-3969]
